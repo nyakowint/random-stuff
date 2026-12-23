@@ -58,13 +58,15 @@
 		display: none !important;
 	}
 
-	div[class^="ScInFeatureNotification"]:has(a[href*="/viewer-rewards/emotes"]) {
+	/*	div[class^="ScInFeatureNotification"]:has(a[href*="/viewer-rewards/emotes"]) {
 		display: none !important;
-	}
-
-
+	}*/
 	div[style*="background-image: url(&quot;https://static-cdn.jtvnw.net/subs-image-assets/banner/subtember2025/banner-large.png&quot;);"] {
 		display: none;
+	}
+
+	div.top-nav__shopping-link {
+		display: none !important;
 	}
 
 	/* "ruNnInG aD bLoCk? cOnSiDeR tUrBo" ttvlolpro is free */
@@ -72,6 +74,9 @@
 		display: none !important;
 	}
 }
+
+
+
 
 @-moz-document domain("dashboard.twitch.tv") {
 	button[data-test-selector="update-button"] {
@@ -82,5 +87,13 @@
 	div[class*="open-calling-faves"] div:nth-child(3) {
 		/* hide "suggested favorites" on collab panel */
 		display: none;
+	}
+}
+
+@-moz-document domain("kick.com"),
+domain("twitch.tv") {
+	/* inb4 xss vuln in enhancer lmao.... i like the unified following list but those dots pmo */
+	#enhancer-cross-platform-follows span:is([title="Twitch"], [title="Kick"]) {
+		display: none !important;
 	}
 }
